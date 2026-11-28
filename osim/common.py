@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import tempfile
 from pathlib import Path
 from typing import Any, Optional
 
@@ -43,8 +44,16 @@ def get_logger() -> logging.Logger:
             logger.removeHandler(handler)
             handler.close()
     if not logger.handlers:
-        Path(wanted).parent.mkdir(parents=True, exist_ok=True)
-        handler = logging.FileHandler(wanted, encoding="utf-8")
+        handler: logging.Handler
+        try:
+            Path(wanted).parent.mkdir(parents=True, exist_ok=True)
+            handler = logging.FileHandler(wanted, encoding="utf-8")
+        except OSError:
+            fallback = Path(tempfile.gettempdir()) / "osim_activity.log"
+            try:
+                handler = logging.FileHandler(fallback, encoding="utf-8")
+            except OSError:
+                handler = logging.NullHandler()
         handler._osim_path = wanted  # type: ignore[attr-defined]
         handler.setFormatter(
             logging.Formatter("%(asctime)s | %(levelname)-7s | %(module)-10s | %(message)s")
