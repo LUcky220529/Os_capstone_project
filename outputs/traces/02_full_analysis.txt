@@ -1,0 +1,89 @@
+$ python3 main.py analyze
+Scheduling comparison (same workload)
++---------------+----------+---------+----------+--------+------------+--------+
+| Algorithm     | Avg Wait | Avg TAT | Avg Resp | CPU %  | Throughput | Ctx Sw |
++---------------+----------+---------+----------+--------+------------+--------+
+| FCFS          | 16.50    | 22.00   | 16.50    | 100.00 | 0.18       | 7      |
+| SJF           | 12.38    | 17.88   | 12.38    | 100.00 | 0.18       | 7      |
+| SRTF          | 11.00    | 16.50   | 8.12     | 100.00 | 0.18       | 9      |
+| Priority (NP) | 15.25    | 20.75   | 15.25    | 100.00 | 0.18       | 7      |
+| Priority (P)  | 14.38    | 19.88   | 11.75    | 100.00 | 0.18       | 9      |
+| RR (q=3)      | 21.38    | 26.88   | 8.00     | 100.00 | 0.18       | 15     |
++---------------+----------+---------+----------+--------+------------+--------+
+
+Page replacement comparison
++-----------+--------+------+--------+------+------------+-----------+
+| Algorithm | Frames | Refs | Faults | Hits | Fault rate | Hit ratio |
++-----------+--------+------+--------+------+------------+-----------+
+| FIFO      | 3      | 20   | 15     | 5    | 75.0%      | 25.0%     |
+| LRU       | 3      | 20   | 12     | 8    | 60.0%      | 40.0%     |
+| OPT       | 3      | 20   | 9      | 11   | 45.0%      | 55.0%     |
++-----------+--------+------+--------+------+------------+-----------+
+
+Contiguous allocation comparison
++-----------+-----------+--------+------------------+--------------+-------------------------------+
+| Strategy  | Allocated | Failed | Free memory left | Largest hole | Failures due to fragmentation |
++-----------+-----------+--------+------------------+--------------+-------------------------------+
+| first-fit | 3         | 1      | 959              | 300          | 1                             |
+| best-fit  | 4         | 0      | 533              | 174          | 0                             |
+| worst-fit | 3         | 1      | 959              | 300          | 1                             |
++-----------+-----------+--------+------------------+--------------+-------------------------------+
+
+Banker's algorithm - initial state
+Resources A B C
++---------+------------+-------+-------+
+| Process | Allocation | Max   | Need  |
++---------+------------+-------+-------+
+| P0      | 0 1 0      | 7 5 3 | 7 4 3 |
+| P1      | 2 0 0      | 3 2 2 | 1 2 2 |
+| P2      | 3 0 2      | 9 0 2 | 6 0 0 |
+| P3      | 2 1 1      | 2 2 2 | 0 1 1 |
+| P4      | 0 0 2      | 4 3 3 | 4 3 1 |
++---------+------------+-------+-------+
+Available: 3 3 2   Total: 10 5 7
+
++-----+-----------+-------------+------------+
+| Run | Need      | Work before | Work after |
++-----+-----------+-------------+------------+
+| P1  | [1, 2, 2] | [3, 3, 2]   | [5, 3, 2]  |
+| P3  | [0, 1, 1] | [5, 3, 2]   | [7, 4, 3]  |
+| P4  | [4, 3, 1] | [7, 4, 3]   | [7, 4, 5]  |
+| P0  | [7, 4, 3] | [7, 4, 5]   | [7, 5, 5]  |
+| P2  | [6, 0, 0] | [7, 5, 5]   | [10, 5, 7] |
++-----+-----------+-------------+------------+
+SAFE state. Safe sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+Request P1 [1, 0, 2]: GRANTED - P1 request [1, 0, 2] can be granted; safe sequence P1 -> P3 -> P4 -> P0 -> P2
+
+Request P4 [3, 3, 0]: WAIT_RESOURCES - P4 must wait: request [3, 3, 0] exceeds available [2, 3, 0]
+
+Request P0 [0, 2, 0]: DENIED_UNSAFE - P0 request [0, 2, 0] DENIED: granting it would leave the system in an unsafe state
+
+Baseline (no outstanding extra demand): no deadlock; completion order P0 -> P2 -> P3 -> P4 -> P1
+
+P2 asks for one more unit of C: DEADLOCK among P1, P2, P3, P4
+
+Disk scheduling comparison
++-----------+----------------+-------------+----------------------------+
+| Algorithm | Total movement | Avg/request | Service order              |
++-----------+----------------+-------------+----------------------------+
+| FCFS      | 640            | 80.00       | 98 183 37 122 14 124 65 67 |
+| SSTF      | 236            | 29.50       | 65 67 37 14 98 122 124 183 |
+| SCAN      | 331            | 41.38       | 65 67 98 122 124 183 37 14 |
+| C-SCAN    | 382            | 47.75       | 65 67 98 122 124 183 14 37 |
+| LOOK      | 299            | 37.38       | 65 67 98 122 124 183 37 14 |
+| C-LOOK    | 322            | 40.25       | 65 67 98 122 124 183 14 37 |
++-----------+----------------+-------------+----------------------------+
+
+Technical observations:
+  - Scheduling: SRTF gave the lowest average waiting time (11.00) and RR (q=3) the highest (21.38); FCFS sat at 16.50.
+  - Scheduling: RR (q=3) achieved the best average response time (8.00); RR (q=3) paid for its responsiveness with the most context switches (15).
+  - Paging: with 3 frames OPT incurred 9 faults, LRU 12 and FIFO 15 on 20 references; OPT is the lower bound no real policy can beat.
+  - Paging: Belady's anomaly reproduced - FIFO went from 9 faults at 3 frames to 10 faults at 4 frames, while LRU and OPT never got worse as frames were added.
+  - Allocation: best-fit placed every request; first-fit (1 failed), worst-fit (1 failed) could not place all requests, and for first-fit, worst-fit the failure was external fragmentation (enough total free memory, but no single hole big enough).
+  - Deadlock: the initial state is safe (sequence P1 -> P3 -> P4 -> P0 -> P2); 1 of 3 test requests was granted and 2 not (one made to wait for lack of available resources; one refused because it would leave the system unsafe).
+  - Deadlock: detection found a deadlock only in scenario 'P2 asks for one more unit of C' (processes P1, P2, P3, P4).
+  - Disk: SSTF moved the head least (236 cylinders) and FCFS most (640). Among the sweep-based policies LOOK was best (299); unlike greedy SSTF, sweeps bound how long any request can wait.
+
+Tables, charts and results.json written under /home/claude/os_resource_sim/outputs/
+[exit code: 0]

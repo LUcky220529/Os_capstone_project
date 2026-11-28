@@ -1,0 +1,29 @@
+$ python3 main.py banker
+Resources A B C
++---------+------------+-------+-------+
+| Process | Allocation | Max   | Need  |
++---------+------------+-------+-------+
+| P0      | 0 1 0      | 7 5 3 | 7 4 3 |
+| P1      | 2 0 0      | 3 2 2 | 1 2 2 |
+| P2      | 3 0 2      | 9 0 2 | 6 0 0 |
+| P3      | 2 1 1      | 2 2 2 | 0 1 1 |
+| P4      | 0 0 2      | 4 3 3 | 4 3 1 |
++---------+------------+-------+-------+
+Available: 3 3 2   Total: 10 5 7
+
++-----+-----------+-------------+------------+
+| Run | Need      | Work before | Work after |
++-----+-----------+-------------+------------+
+| P1  | [1, 2, 2] | [3, 3, 2]   | [5, 3, 2]  |
+| P3  | [0, 1, 1] | [5, 3, 2]   | [7, 4, 3]  |
+| P4  | [4, 3, 1] | [7, 4, 3]   | [7, 4, 5]  |
+| P0  | [7, 4, 3] | [7, 4, 5]   | [7, 5, 5]  |
+| P2  | [6, 0, 0] | [7, 5, 5]   | [10, 5, 7] |
++-----+-----------+-------------+------------+
+SAFE state. Safe sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+Requests are processed in order; a granted request changes the state for the next one.
+Request P1 [1, 0, 2]: GRANTED - P1 request [1, 0, 2] can be granted; safe sequence P1 -> P3 -> P4 -> P0 -> P2
+Request P4 [3, 3, 0]: WAIT_RESOURCES - P4 must wait: request [3, 3, 0] exceeds available [2, 3, 0]
+Request P0 [0, 2, 0]: DENIED_UNSAFE - P0 request [0, 2, 0] DENIED: granting it would leave the system in an unsafe state
+[exit code: 0]

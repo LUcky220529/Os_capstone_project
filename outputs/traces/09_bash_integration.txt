@@ -1,0 +1,84 @@
+$ Bash integration
+
+$ bash scripts/sysinfo.sh
+hostname=vm
+kernel=Linux 6.18.44-fc-v880
+cpu_count=2
+mem_total_mb=8023
+mem_free_mb=7483
+load_avg=0.48 0.13 0.04
+root_disk_mb=258020
+
+$ python3 main.py procs --limit 5
+Live process snapshot (collected by scripts/proc_snapshot.sh)
++-----+------+----------+---------+-----------------+
+| PID | Nice | RSS (KB) | Age (s) | Command         |
++-----+------+----------+---------+-----------------+
+| 104 | 0    | 286488   | 60      | claude          |
+| 474 | 0    | 68468    | 0       | python3         |
+| 97  | 0    | 41660    | 60      | environment-man |
+| 78  | 0    | 28248    | 60      | rclone-filestor |
+| 1   | 0    | 5800     | 61      | process_api     |
++-----+------+----------+---------+-----------------+
+
+Mapped to scheduler workload (burst = 1 per 20 MB RSS, priority from nice):
++---------------+---------+-------+----------+
+| Process       | Arrival | Burst | Priority |
++---------------+---------+-------+----------+
+| process_ap:1  | 0       | 1     | 4        |
+| rclone-fil:78 | 1       | 2     | 4        |
+| environmen:97 | 2       | 3     | 4        |
+| claude:104    | 3       | 14    | 4        |
+| python3:474   | 4       | 4     | 4        |
++---------------+---------+-------+----------+
+
+Scheduling comparison (same workload)
++---------------+----------+---------+----------+--------+------------+--------+
+| Algorithm     | Avg Wait | Avg TAT | Avg Resp | CPU %  | Throughput | Ctx Sw |
++---------------+----------+---------+----------+--------+------------+--------+
+| FCFS          | 4.00     | 8.80    | 4.00     | 100.00 | 0.21       | 4      |
+| SJF           | 2.00     | 6.80    | 2.00     | 100.00 | 0.21       | 4      |
+| SRTF          | 2.00     | 6.80    | 2.00     | 100.00 | 0.21       | 4      |
+| Priority (NP) | 4.00     | 8.80    | 4.00     | 100.00 | 0.21       | 4      |
+| Priority (P)  | 4.00     | 8.80    | 4.00     | 100.00 | 0.21       | 4      |
+| RR (q=4)      | 2.80     | 7.60    | 2.00     | 100.00 | 0.21       | 5      |
++---------------+----------+---------+----------+--------+------------+--------+
+
+$ python3 main.py genrefs --seed 42
+Bash-generated reference string (seed=42): 6 5 0 0 0 5 4 0 4 1 1 4 1 5 6
+
+Page replacement comparison
++-----------+--------+------+--------+------+------------+-----------+
+| Algorithm | Frames | Refs | Faults | Hits | Fault rate | Hit ratio |
++-----------+--------+------+--------+------+------------+-----------+
+| FIFO      | 3      | 15   | 7      | 8    | 46.7%      | 53.3%     |
+| LRU       | 3      | 15   | 7      | 8    | 46.7%      | 53.3%     |
+| OPT       | 3      | 15   | 6      | 9    | 40.0%      | 60.0%     |
++-----------+--------+------+--------+------+------------+-----------+
+
+$ python3 main.py logsummary
+Activity log : /home/claude/os_resource_sim/scripts/../logs/activity.log
+Total entries: 704
+
+Entries by level:
+  ERROR    21
+  INFO     661
+  WARNING  22
+
+Entries by module:
+  analysis   8
+  bashbridge 20
+  common     76
+  deadlock   116
+  disk       60
+  main       103
+  memory     225
+  scheduler  96
+
+Most recent warnings/errors:
+  2026-11-28 13:27:34,303 | ERROR   | main       | Command 'pages' failed: data/invalid/malformed.json is not valid JSON (Expecting value at line 2, column 1)
+  2026-11-28 13:27:34,689 | ERROR   | main       | Command 'alloc' failed: File not found: data/not_a_file.json
+  2026-11-28 13:27:35,098 | ERROR   | main       | Command 'sched' failed: quantum must be >= 1, got 0
+  2026-11-28 13:27:35,573 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+  2026-11-28 13:27:35,573 | ERROR   | main       | Command 'banker' failed: P1 requested [9, 9, 9] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+

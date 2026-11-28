@@ -1,0 +1,5 @@
+matplotlib>=3.7
+pytest>=7.0
+flask>=3.0
+flask-cors>=4.0
+reportlab>=4.0   # only needed to rebuild the PDF report (report/build_report.py)

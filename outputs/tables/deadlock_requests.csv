@@ -1,0 +1,4 @@
+Process,Request,Outcome
+P1,1 0 2,GRANTED
+P4,3 3 0,WAIT_RESOURCES
+P0,0 2 0,DENIED_UNSAFE

@@ -1,0 +1,12 @@
+{
+  "processes": ["P0", "P1", "P2", "P3", "P4"],
+  "resources": ["A", "B", "C"],
+  "available": [0, 0, 0],
+  "allocation": [[0, 1, 0], [2, 0, 0], [3, 0, 3], [2, 1, 1], [0, 0, 2]],
+  "scenarios": [
+    {"name": "Baseline (no outstanding extra demand)",
+     "request": [[0, 0, 0], [2, 0, 2], [0, 0, 0], [1, 0, 0], [0, 0, 2]]},
+    {"name": "P2 asks for one more unit of C",
+     "request": [[0, 0, 0], [2, 0, 2], [0, 0, 1], [1, 0, 0], [0, 0, 2]]}
+  ]
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Resource-Management Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h2m2 0h2m2 0h2"/><path d="M7 11h10"/></svg>
+        <h1>OS Resource Simulator</h1>
+      </div>
+      <span class="subtitle">CPU · Memory · Deadlock · Disk</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="scheduling" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+      CPU Scheduling
+    </button>
+    <button class="tab" data-tab="paging" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Page Replacement
+    </button>
+    <button class="tab" data-tab="allocation" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      Memory Allocation
+    </button>
+    <button class="tab" data-tab="banker" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Banker's Algorithm
+    </button>
+    <button class="tab" data-tab="detection" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      Deadlock Detection
+    </button>
+    <button class="tab" data-tab="disk" role="tab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/></svg>
+      Disk Scheduling
+    </button>
+  </nav>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- CPU SCHEDULING -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="scheduling" class="panel active">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Process Table</h2>
+          <p class="hint">Configure processes and time quantum, then run all 6 scheduling algorithms.</p>
+          <div class="field-row">
+            <label>Time Quantum (RR):</label>
+            <input type="number" id="sched-quantum" value="3" min="1" max="1000">
+          </div>
+          <table class="input-table" id="sched-table">
+            <thead><tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="addSchedRow()">+ Add Process</button>
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('scheduling')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runScheduling()">▶ Run All Algorithms</button>
+        </div>
+        <div class="card results-card" id="sched-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+            <p>Configure processes and click <strong>Run</strong> to see results</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- PAGE REPLACEMENT -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="paging" class="panel">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Page Replacement</h2>
+          <p class="hint">Enter a reference string and frame count to compare FIFO, LRU, and OPT.</p>
+          <div class="field-row">
+            <label>Frames:</label>
+            <input type="number" id="page-frames" value="3" min="1" max="64">
+          </div>
+          <div class="field-row">
+            <label>Reference String (space-separated):</label>
+            <input type="text" id="page-refs" class="wide-input" placeholder="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('paging')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runPaging()">▶ Run Page Replacement</button>
+        </div>
+        <div class="card results-card" id="page-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            <p>Enter a reference string and click <strong>Run</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- MEMORY ALLOCATION -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="allocation" class="panel">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Contiguous Allocation</h2>
+          <p class="hint">Define memory partitions and allocation requests to compare first-fit, best-fit, and worst-fit.</p>
+          <div class="field-row">
+            <label>Partitions (space-separated sizes):</label>
+            <input type="text" id="alloc-parts" class="wide-input" placeholder="100 500 200 300 600">
+          </div>
+          <div class="field-row">
+            <label>Requests (space-separated sizes):</label>
+            <input type="text" id="alloc-reqs" class="wide-input" placeholder="212 417 112 426">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('allocation')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runAllocation()">▶ Run Allocation</button>
+        </div>
+        <div class="card results-card" id="alloc-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+            <p>Enter partitions and requests, then click <strong>Run</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- BANKER'S ALGORITHM -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="banker" class="panel">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Banker's Algorithm</h2>
+          <p class="hint">Set up the resource allocation state to test safety and resource requests.</p>
+          <div class="field-row">
+            <label>Resources (comma-separated names):</label>
+            <input type="text" id="banker-resources" class="wide-input" value="A, B, C">
+          </div>
+          <div class="field-row">
+            <label>Available (space-separated):</label>
+            <input type="text" id="banker-available" value="3 3 2">
+          </div>
+          <div class="field-row">
+            <label>Processes (comma-separated names):</label>
+            <input type="text" id="banker-processes" class="wide-input" value="P0, P1, P2, P3, P4">
+          </div>
+          <div class="field-row">
+            <label>Max matrix (one row per line, space-separated):</label>
+            <textarea id="banker-max" rows="5" class="wide-input">7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3</textarea>
+          </div>
+          <div class="field-row">
+            <label>Allocation matrix (one row per line):</label>
+            <textarea id="banker-alloc" rows="5" class="wide-input">0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2</textarea>
+          </div>
+          <div class="field-row">
+            <label>Requests (one per line: PID r1 r2 …):</label>
+            <textarea id="banker-requests" rows="3" class="wide-input">P1 1 0 2
+P4 3 3 0
+P0 0 2 0</textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('banker')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runBanker()">▶ Run Banker's Algorithm</button>
+        </div>
+        <div class="card results-card" id="banker-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p>Configure state and click <strong>Run</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- DEADLOCK DETECTION -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="detection" class="panel">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Deadlock Detection</h2>
+          <p class="hint">Set the allocation and request matrices to detect circular waits.</p>
+          <div class="field-row">
+            <label>Processes (comma-separated):</label>
+            <input type="text" id="detect-processes" class="wide-input" value="P0, P1, P2, P3, P4">
+          </div>
+          <div class="field-row">
+            <label>Available (space-separated):</label>
+            <input type="text" id="detect-available" value="0 0 0">
+          </div>
+          <div class="field-row">
+            <label>Allocation matrix (one row per line):</label>
+            <textarea id="detect-alloc" rows="5" class="wide-input">0 1 0
+2 0 0
+3 0 3
+2 1 1
+0 0 2</textarea>
+          </div>
+          <div class="field-row">
+            <label>Request matrix (one row per line):</label>
+            <textarea id="detect-request" rows="5" class="wide-input">0 0 0
+2 0 2
+0 0 1
+1 0 0
+0 0 2</textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('detection')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runDetection()">▶ Run Detection</button>
+        </div>
+        <div class="card results-card" id="detect-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <p>Configure matrices and click <strong>Run</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- DISK SCHEDULING -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="disk" class="panel">
+      <div class="panel-grid">
+        <div class="card input-card">
+          <h2>Disk Scheduling</h2>
+          <p class="hint">Set disk parameters to compare FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK.</p>
+          <div class="field-row">
+            <label>Disk Size (cylinders):</label>
+            <input type="number" id="disk-size" value="200" min="2">
+          </div>
+          <div class="field-row">
+            <label>Initial Head Position:</label>
+            <input type="number" id="disk-head" value="53" min="0">
+          </div>
+          <div class="field-row">
+            <label>Direction:</label>
+            <select id="disk-direction">
+              <option value="up" selected>Up (toward higher cylinders)</option>
+              <option value="down">Down (toward lower cylinders)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label>Request Queue (space-separated cylinder numbers):</label>
+            <input type="text" id="disk-requests" class="wide-input" placeholder="98 183 37 122 14 124 65 67">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-secondary" onclick="loadDefaults('disk')">Load Defaults</button>
+          </div>
+          <button class="btn btn-primary btn-run" onclick="runDisk()">▶ Run Disk Scheduling</button>
+        </div>
+        <div class="card results-card" id="disk-results">
+          <div class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/></svg>
+            <p>Enter disk parameters and click <strong>Run</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notifications -->
+  <div id="toast-container"></div>
+
+  <footer>
+    <p>OS Resource-Management Simulator · Python + Flask + Chart.js</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

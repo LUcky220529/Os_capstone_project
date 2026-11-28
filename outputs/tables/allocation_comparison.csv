@@ -1,0 +1,4 @@
+Strategy,Allocated,Failed,Free memory left,Largest hole,Failures due to fragmentation
+first-fit,3,1,959,300,1
+best-fit,4,0,533,174,0
+worst-fit,3,1,959,300,1

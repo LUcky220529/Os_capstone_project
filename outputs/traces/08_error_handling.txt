@@ -1,0 +1,33 @@
+$ error-handling demonstration (invalid and malformed inputs)
+
+$ python3 main.py sched --file data/invalid/bad_processes.json
+[ERROR] P2.burst must be >= 1, got -4
+[exit code: 2]
+
+$ python3 main.py banker --file data/invalid/bad_banker.json
+[ERROR] P0 holds more of A (5) than its maximum claim (2)
+[exit code: 2]
+
+$ python3 main.py disk --file data/invalid/bad_disk.json
+[ERROR] requests[2] must be <= 199, got 250
+[exit code: 2]
+
+$ python3 main.py pages --file data/invalid/malformed.json
+[ERROR] data/invalid/malformed.json is not valid JSON (Expecting value at line 2, column 1)
+[exit code: 2]
+
+$ python3 main.py alloc --file data/not_a_file.json
+[ERROR] File not found: data/not_a_file.json
+[exit code: 2]
+
+$ python3 main.py sched --quantum 0
+[ERROR] quantum must be >= 1, got 0
+[exit code: 2]
+
+$ python3 main.py banker --request 'P1 9 9 9'
+[ERROR] P1 requested [9, 9, 9] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+[exit code: 2]
+
+$ bash scripts/gen_refs.sh x 1 1
+all arguments must be non-negative integers
+[exit code: 2]

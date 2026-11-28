@@ -1,0 +1,746 @@
+2026-11-27 09:34:11,210 | INFO    | main       | Interactive menu started
+2026-11-27 09:34:11,210 | WARNING | main       | Menu option abc rejected: 'abc' is not a menu option (choose 0-11)
+2026-11-27 09:34:11,211 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:11,211 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:11,211 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:11,212 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:11,212 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:11,212 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-27 09:34:11,212 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-27 09:34:11,212 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-27 09:34:11,212 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-27 09:34:11,212 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:11,212 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:11,212 | INFO    | deadlock   | Request P3 [0, 1, 0] -> GRANTED
+2026-11-27 09:34:11,213 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:11,213 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:11,213 | WARNING | main       | Menu option 4 rejected: P1 requested [1, 0, 2] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-27 09:34:11,213 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-27 09:34:11,213 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-27 09:34:11,213 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk FCFS head=53 dir=down total=640
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk SSTF head=53 dir=down total=236
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk SCAN head=53 dir=down total=236
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk C-SCAN head=53 dir=down total=386
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk LOOK head=53 dir=down total=208
+2026-11-27 09:34:11,213 | INFO    | disk       | Disk C-LOOK head=53 dir=down total=326
+2026-11-27 09:34:11,221 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (6)
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling FCFS finished: makespan=25
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling SJF finished: makespan=25
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling SRTF finished: makespan=25
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=25
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=25
+2026-11-27 09:34:11,221 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=25
+2026-11-27 09:34:11,223 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-27 09:34:11,223 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-27 09:34:11,223 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-27 09:34:11,223 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-27 09:34:11,236 | INFO    | bashbridge | Bash script sysinfo.sh ok ()
+2026-11-27 09:34:11,249 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-27 09:34:11,249 | INFO    | main       | Interactive menu closed
+2026-11-27 09:34:11,607 | INFO    | main       | Command 'analyze' started
+2026-11-27 09:34:11,607 | INFO    | analysis   | Full analysis started (data=/home/claude/os_resource_sim/data, out=/home/claude/os_resource_sim/outputs)
+2026-11-27 09:34:11,607 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:11,608 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:11,926 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=1 refs=20 faults=20
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=2 refs=20 faults=15
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=4 refs=20 faults=10
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=5 refs=20 faults=9
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=6 refs=20 faults=6
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement FIFO frames=7 refs=20 faults=6
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement LRU frames=1 refs=20 faults=20
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement LRU frames=2 refs=20 faults=17
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:11,926 | INFO    | memory     | Page replacement LRU frames=4 refs=20 faults=8
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement LRU frames=5 refs=20 faults=7
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement LRU frames=6 refs=20 faults=6
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement LRU frames=7 refs=20 faults=6
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=1 refs=20 faults=20
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=2 refs=20 faults=13
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=4 refs=20 faults=8
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=5 refs=20 faults=7
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=6 refs=20 faults=6
+2026-11-27 09:34:11,927 | INFO    | memory     | Page replacement OPT frames=7 refs=20 faults=6
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=1 refs=12 faults=12
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=2 refs=12 faults=12
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=3 refs=12 faults=9
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=4 refs=12 faults=10
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=5 refs=12 faults=5
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement FIFO frames=6 refs=12 faults=5
+2026-11-27 09:34:12,006 | INFO    | memory     | Page replacement LRU frames=1 refs=12 faults=12
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement LRU frames=2 refs=12 faults=12
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement LRU frames=3 refs=12 faults=10
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement LRU frames=4 refs=12 faults=8
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement LRU frames=5 refs=12 faults=5
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement LRU frames=6 refs=12 faults=5
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=1 refs=12 faults=12
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=2 refs=12 faults=9
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=3 refs=12 faults=7
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=4 refs=12 faults=6
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=5 refs=12 faults=5
+2026-11-27 09:34:12,007 | INFO    | memory     | Page replacement OPT frames=6 refs=12 faults=5
+2026-11-27 09:34:12,083 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-27 09:34:12,083 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-27 09:34:12,083 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-27 09:34:12,083 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-27 09:34:12,193 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:12,193 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:12,193 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:12,264 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:12,264 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-27 09:34:12,264 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-27 09:34:12,265 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-27 09:34:12,265 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-27 09:34:12,535 | INFO    | analysis   | Full analysis finished; 8 observations
+2026-11-27 09:34:12,536 | INFO    | main       | Command 'analyze' finished
+2026-11-27 09:34:12,924 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:12,924 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:12,924 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:12,924 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:12,924 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:12,925 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:12,925 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:12,925 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:12,925 | INFO    | main       | Command 'sched' finished
+2026-11-27 09:34:13,275 | INFO    | main       | Command 'pages' started
+2026-11-27 09:34:13,275 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:13,275 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:13,275 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:13,275 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:13,275 | INFO    | main       | Command 'pages' finished
+2026-11-27 09:34:13,623 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:13,624 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:13,624 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:13,624 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:13,624 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:13,624 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:13,624 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:13,624 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:13,624 | INFO    | main       | Command 'banker' finished
+2026-11-27 09:34:13,969 | INFO    | main       | Command 'disk' started
+2026-11-27 09:34:13,970 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-27 09:34:13,970 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-27 09:34:13,970 | INFO    | main       | Command 'disk' finished
+2026-11-27 09:34:22,549 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:22,549 | INFO    | common     | Loaded data file data/invalid/bad_processes.json
+2026-11-27 09:34:22,550 | ERROR   | main       | Command 'sched' failed: P2.burst must be >= 1, got -4
+2026-11-27 09:34:22,948 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:22,948 | INFO    | common     | Loaded data file data/invalid/bad_banker.json
+2026-11-27 09:34:22,948 | ERROR   | main       | Command 'banker' failed: P0 holds more of A (5) than its maximum claim (2)
+2026-11-27 09:34:23,354 | INFO    | main       | Command 'disk' started
+2026-11-27 09:34:23,355 | INFO    | common     | Loaded data file data/invalid/bad_disk.json
+2026-11-27 09:34:23,355 | ERROR   | main       | Command 'disk' failed: requests[2] must be <= 199, got 250
+2026-11-27 09:34:23,758 | INFO    | main       | Command 'pages' started
+2026-11-27 09:34:23,759 | ERROR   | main       | Command 'pages' failed: data/invalid/malformed.json is not valid JSON (Expecting value at line 2, column 1)
+2026-11-27 09:34:24,167 | INFO    | main       | Command 'alloc' started
+2026-11-27 09:34:24,167 | ERROR   | main       | Command 'alloc' failed: File not found: data/not_a_file.json
+2026-11-27 09:34:24,568 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:24,568 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:24,568 | ERROR   | main       | Command 'sched' failed: quantum must be >= 1, got 0
+2026-11-27 09:34:24,994 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:24,995 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:24,995 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:24,995 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:24,995 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:24,995 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:24,995 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:24,995 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:24,996 | ERROR   | main       | Command 'banker' failed: P1 requested [9, 9, 9] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-27 09:34:25,423 | INFO    | main       | Command 'procs' started
+2026-11-27 09:34:25,430 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (5)
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling FCFS finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling SJF finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling SRTF finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=24
+2026-11-27 09:34:25,430 | INFO    | main       | Command 'procs' finished
+2026-11-27 09:34:25,771 | INFO    | main       | Command 'genrefs' started
+2026-11-27 09:34:25,774 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-27 09:34:25,774 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-27 09:34:25,774 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-27 09:34:25,774 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-27 09:34:25,774 | INFO    | main       | Command 'genrefs' finished
+2026-11-27 09:34:26,118 | INFO    | main       | Command 'logsummary' started
+2026-11-27 09:34:26,131 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-27 09:34:26,131 | INFO    | main       | Command 'logsummary' finished
+2026-11-27 09:34:40,122 | INFO    | main       | Interactive menu started
+2026-11-27 09:34:40,122 | WARNING | main       | Menu option abc rejected: 'abc' is not a menu option (choose 0-11)
+2026-11-27 09:34:40,122 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:40,123 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:40,123 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:40,123 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:40,123 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:40,124 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-27 09:34:40,124 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-27 09:34:40,124 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-27 09:34:40,124 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-27 09:34:40,124 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:40,124 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:40,124 | INFO    | deadlock   | Request P3 [0, 1, 0] -> GRANTED
+2026-11-27 09:34:40,124 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:40,125 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:40,125 | WARNING | main       | Menu option 4 rejected: P1 requested [1, 0, 2] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-27 09:34:40,125 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-27 09:34:40,125 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-27 09:34:40,125 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk FCFS head=53 dir=down total=640
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk SSTF head=53 dir=down total=236
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk SCAN head=53 dir=down total=236
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk C-SCAN head=53 dir=down total=386
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk LOOK head=53 dir=down total=208
+2026-11-27 09:34:40,125 | INFO    | disk       | Disk C-LOOK head=53 dir=down total=326
+2026-11-27 09:34:40,133 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (6)
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling FCFS finished: makespan=27
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling SJF finished: makespan=27
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling SRTF finished: makespan=27
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=27
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=27
+2026-11-27 09:34:40,133 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=27
+2026-11-27 09:34:40,135 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-27 09:34:40,135 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-27 09:34:40,135 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-27 09:34:40,135 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-27 09:34:40,147 | INFO    | bashbridge | Bash script sysinfo.sh ok ()
+2026-11-27 09:34:40,158 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-27 09:34:40,158 | INFO    | main       | Interactive menu closed
+2026-11-27 09:34:40,478 | INFO    | main       | Command 'analyze' started
+2026-11-27 09:34:40,478 | INFO    | analysis   | Full analysis started (data=/home/claude/os_resource_sim/data, out=/home/claude/os_resource_sim/outputs)
+2026-11-27 09:34:40,478 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:40,478 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:40,478 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:40,478 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:40,479 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:40,479 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:40,479 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:40,785 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:40,785 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=1 refs=20 faults=20
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=2 refs=20 faults=15
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=4 refs=20 faults=10
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=5 refs=20 faults=9
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=6 refs=20 faults=6
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement FIFO frames=7 refs=20 faults=6
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=1 refs=20 faults=20
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=2 refs=20 faults=17
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=4 refs=20 faults=8
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=5 refs=20 faults=7
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=6 refs=20 faults=6
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement LRU frames=7 refs=20 faults=6
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=1 refs=20 faults=20
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=2 refs=20 faults=13
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=4 refs=20 faults=8
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=5 refs=20 faults=7
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=6 refs=20 faults=6
+2026-11-27 09:34:40,786 | INFO    | memory     | Page replacement OPT frames=7 refs=20 faults=6
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=1 refs=12 faults=12
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=2 refs=12 faults=12
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=3 refs=12 faults=9
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=4 refs=12 faults=10
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=5 refs=12 faults=5
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement FIFO frames=6 refs=12 faults=5
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=1 refs=12 faults=12
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=2 refs=12 faults=12
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=3 refs=12 faults=10
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=4 refs=12 faults=8
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=5 refs=12 faults=5
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement LRU frames=6 refs=12 faults=5
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement OPT frames=1 refs=12 faults=12
+2026-11-27 09:34:40,854 | INFO    | memory     | Page replacement OPT frames=2 refs=12 faults=9
+2026-11-27 09:34:40,855 | INFO    | memory     | Page replacement OPT frames=3 refs=12 faults=7
+2026-11-27 09:34:40,855 | INFO    | memory     | Page replacement OPT frames=4 refs=12 faults=6
+2026-11-27 09:34:40,855 | INFO    | memory     | Page replacement OPT frames=5 refs=12 faults=5
+2026-11-27 09:34:40,855 | INFO    | memory     | Page replacement OPT frames=6 refs=12 faults=5
+2026-11-27 09:34:40,919 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-27 09:34:40,919 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-27 09:34:40,919 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-27 09:34:40,919 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-27 09:34:41,022 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:41,022 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:41,022 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:41,090 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:41,090 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:41,090 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:41,090 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:41,090 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:41,090 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-27 09:34:41,090 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-27 09:34:41,091 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-27 09:34:41,091 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-27 09:34:41,091 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-27 09:34:41,349 | INFO    | analysis   | Full analysis finished; 8 observations
+2026-11-27 09:34:41,349 | INFO    | main       | Command 'analyze' finished
+2026-11-27 09:34:41,691 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:41,691 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:41,691 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-27 09:34:41,692 | INFO    | main       | Command 'sched' finished
+2026-11-27 09:34:42,061 | INFO    | main       | Command 'pages' started
+2026-11-27 09:34:42,061 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-27 09:34:42,061 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-27 09:34:42,061 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-27 09:34:42,061 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-27 09:34:42,061 | INFO    | main       | Command 'pages' finished
+2026-11-27 09:34:42,398 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:42,399 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:42,399 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:42,399 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:42,399 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:42,399 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:42,399 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:42,399 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:42,399 | INFO    | main       | Command 'banker' finished
+2026-11-27 09:34:42,749 | INFO    | main       | Command 'disk' started
+2026-11-27 09:34:42,749 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-27 09:34:42,749 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-27 09:34:42,749 | INFO    | main       | Command 'disk' finished
+2026-11-27 09:34:51,296 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:51,296 | INFO    | common     | Loaded data file data/invalid/bad_processes.json
+2026-11-27 09:34:51,296 | ERROR   | main       | Command 'sched' failed: P2.burst must be >= 1, got -4
+2026-11-27 09:34:51,693 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:51,694 | INFO    | common     | Loaded data file data/invalid/bad_banker.json
+2026-11-27 09:34:51,694 | ERROR   | main       | Command 'banker' failed: P0 holds more of A (5) than its maximum claim (2)
+2026-11-27 09:34:52,111 | INFO    | main       | Command 'disk' started
+2026-11-27 09:34:52,111 | INFO    | common     | Loaded data file data/invalid/bad_disk.json
+2026-11-27 09:34:52,111 | ERROR   | main       | Command 'disk' failed: requests[2] must be <= 199, got 250
+2026-11-27 09:34:52,521 | INFO    | main       | Command 'pages' started
+2026-11-27 09:34:52,522 | ERROR   | main       | Command 'pages' failed: data/invalid/malformed.json is not valid JSON (Expecting value at line 2, column 1)
+2026-11-27 09:34:52,927 | INFO    | main       | Command 'alloc' started
+2026-11-27 09:34:52,927 | ERROR   | main       | Command 'alloc' failed: File not found: data/not_a_file.json
+2026-11-27 09:34:53,328 | INFO    | main       | Command 'sched' started
+2026-11-27 09:34:53,329 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-27 09:34:53,329 | ERROR   | main       | Command 'sched' failed: quantum must be >= 1, got 0
+2026-11-27 09:34:53,705 | INFO    | main       | Command 'banker' started
+2026-11-27 09:34:53,705 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-27 09:34:53,705 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:53,705 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-27 09:34:53,705 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-27 09:34:53,705 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-27 09:34:53,705 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-27 09:34:53,705 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-27 09:34:53,705 | ERROR   | main       | Command 'banker' failed: P1 requested [9, 9, 9] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-27 09:34:54,096 | INFO    | main       | Command 'procs' started
+2026-11-27 09:34:54,104 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (5)
+2026-11-27 09:34:54,104 | INFO    | scheduler  | Scheduling FCFS finished: makespan=25
+2026-11-27 09:34:54,104 | INFO    | scheduler  | Scheduling SJF finished: makespan=25
+2026-11-27 09:34:54,105 | INFO    | scheduler  | Scheduling SRTF finished: makespan=25
+2026-11-27 09:34:54,105 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=25
+2026-11-27 09:34:54,105 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=25
+2026-11-27 09:34:54,105 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=25
+2026-11-27 09:34:54,105 | INFO    | main       | Command 'procs' finished
+2026-11-27 09:34:54,505 | INFO    | main       | Command 'genrefs' started
+2026-11-27 09:34:54,508 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-27 09:34:54,508 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-27 09:34:54,508 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-27 09:34:54,508 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-27 09:34:54,508 | INFO    | main       | Command 'genrefs' finished
+2026-11-27 09:34:54,905 | INFO    | main       | Command 'logsummary' started
+2026-11-27 09:34:54,918 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-27 09:34:54,918 | INFO    | main       | Command 'logsummary' finished
+2026-11-28 13:27:17,679 | INFO    | main       | Command 'analyze' started
+2026-11-28 13:27:17,679 | INFO    | analysis   | Full analysis started (data=/home/claude/os_resource_sim/data, out=/home/claude/os_resource_sim/outputs)
+2026-11-28 13:27:17,679 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-28 13:27:17,679 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-28 13:27:17,679 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-28 13:27:17,679 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-28 13:27:17,679 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-28 13:27:17,680 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-28 13:27:17,680 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-28 13:27:18,058 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=1 refs=20 faults=20
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=2 refs=20 faults=15
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=4 refs=20 faults=10
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=5 refs=20 faults=9
+2026-11-28 13:27:18,058 | INFO    | memory     | Page replacement FIFO frames=6 refs=20 faults=6
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement FIFO frames=7 refs=20 faults=6
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=1 refs=20 faults=20
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=2 refs=20 faults=17
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=4 refs=20 faults=8
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=5 refs=20 faults=7
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=6 refs=20 faults=6
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement LRU frames=7 refs=20 faults=6
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=1 refs=20 faults=20
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=2 refs=20 faults=13
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=4 refs=20 faults=8
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=5 refs=20 faults=7
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=6 refs=20 faults=6
+2026-11-28 13:27:18,059 | INFO    | memory     | Page replacement OPT frames=7 refs=20 faults=6
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=1 refs=12 faults=12
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=2 refs=12 faults=12
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=3 refs=12 faults=9
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=4 refs=12 faults=10
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=5 refs=12 faults=5
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement FIFO frames=6 refs=12 faults=5
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement LRU frames=1 refs=12 faults=12
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement LRU frames=2 refs=12 faults=12
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement LRU frames=3 refs=12 faults=10
+2026-11-28 13:27:18,140 | INFO    | memory     | Page replacement LRU frames=4 refs=12 faults=8
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement LRU frames=5 refs=12 faults=5
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement LRU frames=6 refs=12 faults=5
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=1 refs=12 faults=12
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=2 refs=12 faults=9
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=3 refs=12 faults=7
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=4 refs=12 faults=6
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=5 refs=12 faults=5
+2026-11-28 13:27:18,141 | INFO    | memory     | Page replacement OPT frames=6 refs=12 faults=5
+2026-11-28 13:27:18,211 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-28 13:27:18,211 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-28 13:27:18,211 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-28 13:27:18,211 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-28 13:27:18,330 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:18,331 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:18,331 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:18,408 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:18,408 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:18,408 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:18,408 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:18,408 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:18,408 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-28 13:27:18,408 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-28 13:27:18,409 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-28 13:27:18,409 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-28 13:27:18,409 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-28 13:27:18,739 | INFO    | analysis   | Full analysis finished; 8 observations
+2026-11-28 13:27:18,739 | INFO    | main       | Command 'analyze' finished
+2026-11-28 13:27:19,251 | INFO    | main       | Interactive menu started
+2026-11-28 13:27:19,251 | WARNING | main       | Menu option abc rejected: 'abc' is not a menu option (choose 0-11)
+2026-11-28 13:27:19,252 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-28 13:27:19,252 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-28 13:27:19,253 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-28 13:27:19,253 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:19,253 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:19,253 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:19,254 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-28 13:27:19,254 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-28 13:27:19,254 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-28 13:27:19,254 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-28 13:27:19,254 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:19,254 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:19,254 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:19,254 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:19,255 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Request P3 [0, 1, 0] -> GRANTED
+2026-11-28 13:27:19,255 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:19,255 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:19,255 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:19,255 | WARNING | main       | Menu option 4 rejected: P1 requested [1, 0, 2] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-28 13:27:19,256 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-28 13:27:19,256 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-28 13:27:19,256 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-28 13:27:19,256 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk FCFS head=53 dir=down total=640
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk SSTF head=53 dir=down total=236
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk SCAN head=53 dir=down total=236
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk C-SCAN head=53 dir=down total=386
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk LOOK head=53 dir=down total=208
+2026-11-28 13:27:19,256 | INFO    | disk       | Disk C-LOOK head=53 dir=down total=326
+2026-11-28 13:27:19,271 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (6)
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling FCFS finished: makespan=26
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling SJF finished: makespan=26
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling SRTF finished: makespan=26
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=26
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=26
+2026-11-28 13:27:19,271 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=26
+2026-11-28 13:27:19,274 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-28 13:27:19,274 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-28 13:27:19,274 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-28 13:27:19,274 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-28 13:27:19,288 | INFO    | bashbridge | Bash script sysinfo.sh ok ()
+2026-11-28 13:27:19,301 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-28 13:27:19,302 | INFO    | main       | Interactive menu closed
+2026-11-28 13:27:19,759 | INFO    | main       | Command 'analyze' started
+2026-11-28 13:27:19,760 | INFO    | analysis   | Full analysis started (data=/home/claude/os_resource_sim/data, out=/home/claude/os_resource_sim/outputs)
+2026-11-28 13:27:19,760 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-28 13:27:19,760 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-28 13:27:20,158 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=1 refs=20 faults=20
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=2 refs=20 faults=15
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=4 refs=20 faults=10
+2026-11-28 13:27:20,158 | INFO    | memory     | Page replacement FIFO frames=5 refs=20 faults=9
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement FIFO frames=6 refs=20 faults=6
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement FIFO frames=7 refs=20 faults=6
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=1 refs=20 faults=20
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=2 refs=20 faults=17
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=4 refs=20 faults=8
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=5 refs=20 faults=7
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=6 refs=20 faults=6
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement LRU frames=7 refs=20 faults=6
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=1 refs=20 faults=20
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=2 refs=20 faults=13
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=4 refs=20 faults=8
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=5 refs=20 faults=7
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=6 refs=20 faults=6
+2026-11-28 13:27:20,159 | INFO    | memory     | Page replacement OPT frames=7 refs=20 faults=6
+2026-11-28 13:27:20,251 | INFO    | memory     | Page replacement FIFO frames=1 refs=12 faults=12
+2026-11-28 13:27:20,251 | INFO    | memory     | Page replacement FIFO frames=2 refs=12 faults=12
+2026-11-28 13:27:20,251 | INFO    | memory     | Page replacement FIFO frames=3 refs=12 faults=9
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement FIFO frames=4 refs=12 faults=10
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement FIFO frames=5 refs=12 faults=5
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement FIFO frames=6 refs=12 faults=5
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=1 refs=12 faults=12
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=2 refs=12 faults=12
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=3 refs=12 faults=10
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=4 refs=12 faults=8
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=5 refs=12 faults=5
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement LRU frames=6 refs=12 faults=5
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=1 refs=12 faults=12
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=2 refs=12 faults=9
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=3 refs=12 faults=7
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=4 refs=12 faults=6
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=5 refs=12 faults=5
+2026-11-28 13:27:20,252 | INFO    | memory     | Page replacement OPT frames=6 refs=12 faults=5
+2026-11-28 13:27:20,340 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/alloc.json
+2026-11-28 13:27:20,340 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-28 13:27:20,340 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-28 13:27:20,340 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-28 13:27:20,457 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:20,457 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:20,457 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:20,530 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:20,530 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/detection.json
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Deadlock detection: deadlocked=[]
+2026-11-28 13:27:20,530 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']
+2026-11-28 13:27:20,531 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-28 13:27:20,531 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-28 13:27:20,882 | INFO    | analysis   | Full analysis finished; 8 observations
+2026-11-28 13:27:20,883 | INFO    | main       | Command 'analyze' finished
+2026-11-28 13:27:21,359 | INFO    | main       | Command 'sched' started
+2026-11-28 13:27:21,359 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling FCFS finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling SJF finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling SRTF finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=44
+2026-11-28 13:27:21,360 | INFO    | main       | Command 'sched' finished
+2026-11-28 13:27:21,788 | INFO    | main       | Command 'pages' started
+2026-11-28 13:27:21,788 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/page_refs.json
+2026-11-28 13:27:21,788 | INFO    | memory     | Page replacement FIFO frames=3 refs=20 faults=15
+2026-11-28 13:27:21,788 | INFO    | memory     | Page replacement LRU frames=3 refs=20 faults=12
+2026-11-28 13:27:21,788 | INFO    | memory     | Page replacement OPT frames=3 refs=20 faults=9
+2026-11-28 13:27:21,788 | INFO    | main       | Command 'pages' finished
+2026-11-28 13:27:22,209 | INFO    | main       | Command 'banker' started
+2026-11-28 13:27:22,209 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:22,209 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:22,209 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:22,209 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:22,210 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:22,210 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:22,210 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:22,210 | INFO    | main       | Command 'banker' finished
+2026-11-28 13:27:22,627 | INFO    | main       | Command 'disk' started
+2026-11-28 13:27:22,627 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/disk.json
+2026-11-28 13:27:22,627 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-28 13:27:22,627 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-28 13:27:22,627 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-28 13:27:22,627 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-28 13:27:22,628 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-28 13:27:22,628 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-28 13:27:22,628 | INFO    | main       | Command 'disk' finished
+2026-11-28 13:27:32,991 | INFO    | main       | Command 'sched' started
+2026-11-28 13:27:32,992 | INFO    | common     | Loaded data file data/invalid/bad_processes.json
+2026-11-28 13:27:32,992 | ERROR   | main       | Command 'sched' failed: P2.burst must be >= 1, got -4
+2026-11-28 13:27:33,383 | INFO    | main       | Command 'banker' started
+2026-11-28 13:27:33,383 | INFO    | common     | Loaded data file data/invalid/bad_banker.json
+2026-11-28 13:27:33,383 | ERROR   | main       | Command 'banker' failed: P0 holds more of A (5) than its maximum claim (2)
+2026-11-28 13:27:33,816 | INFO    | main       | Command 'disk' started
+2026-11-28 13:27:33,816 | INFO    | common     | Loaded data file data/invalid/bad_disk.json
+2026-11-28 13:27:33,816 | ERROR   | main       | Command 'disk' failed: requests[2] must be <= 199, got 250
+2026-11-28 13:27:34,303 | INFO    | main       | Command 'pages' started
+2026-11-28 13:27:34,303 | ERROR   | main       | Command 'pages' failed: data/invalid/malformed.json is not valid JSON (Expecting value at line 2, column 1)
+2026-11-28 13:27:34,689 | INFO    | main       | Command 'alloc' started
+2026-11-28 13:27:34,689 | ERROR   | main       | Command 'alloc' failed: File not found: data/not_a_file.json
+2026-11-28 13:27:35,097 | INFO    | main       | Command 'sched' started
+2026-11-28 13:27:35,097 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/processes.json
+2026-11-28 13:27:35,098 | ERROR   | main       | Command 'sched' failed: quantum must be >= 1, got 0
+2026-11-28 13:27:35,573 | INFO    | main       | Command 'banker' started
+2026-11-28 13:27:35,573 | INFO    | common     | Loaded data file /home/claude/os_resource_sim/data/banker.json
+2026-11-28 13:27:35,573 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:35,573 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:27:35,573 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:27:35,573 | INFO    | deadlock   | Request P4 [3, 3, 0] -> WAIT
+2026-11-28 13:27:35,573 | INFO    | deadlock   | Safety check: safe=False sequence=[]
+2026-11-28 13:27:35,573 | WARNING | deadlock   | Request P0 [0, 2, 0] -> DENIED (unsafe)
+2026-11-28 13:27:35,573 | ERROR   | main       | Command 'banker' failed: P1 requested [9, 9, 9] which exceeds its remaining need [0, 2, 0] (process has exceeded its declared maximum claim)
+2026-11-28 13:27:36,005 | INFO    | main       | Command 'procs' started
+2026-11-28 13:27:36,017 | INFO    | bashbridge | Bash script proc_snapshot.sh ok (5)
+2026-11-28 13:27:36,017 | INFO    | scheduler  | Scheduling FCFS finished: makespan=24
+2026-11-28 13:27:36,017 | INFO    | scheduler  | Scheduling SJF finished: makespan=24
+2026-11-28 13:27:36,017 | INFO    | scheduler  | Scheduling SRTF finished: makespan=24
+2026-11-28 13:27:36,017 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=24
+2026-11-28 13:27:36,017 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=24
+2026-11-28 13:27:36,018 | INFO    | scheduler  | Scheduling RR (q=4) finished: makespan=24
+2026-11-28 13:27:36,018 | INFO    | main       | Command 'procs' finished
+2026-11-28 13:27:36,452 | INFO    | main       | Command 'genrefs' started
+2026-11-28 13:27:36,455 | INFO    | bashbridge | Bash script gen_refs.sh ok (42 15 6)
+2026-11-28 13:27:36,455 | INFO    | memory     | Page replacement FIFO frames=3 refs=15 faults=7
+2026-11-28 13:27:36,456 | INFO    | memory     | Page replacement LRU frames=3 refs=15 faults=7
+2026-11-28 13:27:36,456 | INFO    | memory     | Page replacement OPT frames=3 refs=15 faults=6
+2026-11-28 13:27:36,456 | INFO    | main       | Command 'genrefs' finished
+2026-11-28 13:27:36,896 | INFO    | main       | Command 'logsummary' started
+2026-11-28 13:27:36,911 | INFO    | bashbridge | Bash script log_summary.sh ok ()
+2026-11-28 13:27:36,912 | INFO    | main       | Command 'logsummary' finished
+2026-11-28 13:40:26,223 | INFO    | scheduler  | Scheduling FCFS finished: makespan=12
+2026-11-28 13:40:26,225 | INFO    | scheduler  | Scheduling SJF finished: makespan=12
+2026-11-28 13:40:26,225 | INFO    | scheduler  | Scheduling SRTF finished: makespan=12
+2026-11-28 13:40:26,225 | INFO    | scheduler  | Scheduling Priority (NP) finished: makespan=12
+2026-11-28 13:40:26,225 | INFO    | scheduler  | Scheduling Priority (P) finished: makespan=12
+2026-11-28 13:40:26,226 | INFO    | scheduler  | Scheduling RR (q=3) finished: makespan=12
+2026-11-28 13:40:26,227 | INFO    | memory     | Page replacement FIFO frames=3 refs=10 faults=9
+2026-11-28 13:40:26,228 | INFO    | memory     | Page replacement LRU frames=3 refs=10 faults=8
+2026-11-28 13:40:26,228 | INFO    | memory     | Page replacement OPT frames=3 refs=10 faults=6
+2026-11-28 13:40:26,228 | INFO    | memory     | Page replacement FIFO frames=1 refs=10 faults=10
+2026-11-28 13:40:26,229 | INFO    | memory     | Page replacement FIFO frames=2 refs=10 faults=9
+2026-11-28 13:40:26,229 | INFO    | memory     | Page replacement FIFO frames=3 refs=10 faults=9
+2026-11-28 13:40:26,229 | INFO    | memory     | Page replacement FIFO frames=4 refs=10 faults=6
+2026-11-28 13:40:26,229 | INFO    | memory     | Page replacement FIFO frames=5 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement FIFO frames=6 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=1 refs=10 faults=10
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=2 refs=10 faults=9
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=3 refs=10 faults=8
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=4 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=5 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement LRU frames=6 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement OPT frames=1 refs=10 faults=10
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement OPT frames=2 refs=10 faults=7
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement OPT frames=3 refs=10 faults=6
+2026-11-28 13:40:26,230 | INFO    | memory     | Page replacement OPT frames=4 refs=10 faults=6
+2026-11-28 13:40:26,231 | INFO    | memory     | Page replacement OPT frames=5 refs=10 faults=6
+2026-11-28 13:40:26,231 | INFO    | memory     | Page replacement OPT frames=6 refs=10 faults=6
+2026-11-28 13:40:26,233 | INFO    | disk       | Disk FCFS head=53 dir=up total=640
+2026-11-28 13:40:26,233 | INFO    | disk       | Disk SSTF head=53 dir=up total=236
+2026-11-28 13:40:26,234 | INFO    | disk       | Disk SCAN head=53 dir=up total=331
+2026-11-28 13:40:26,234 | INFO    | disk       | Disk C-SCAN head=53 dir=up total=382
+2026-11-28 13:40:26,234 | INFO    | disk       | Disk LOOK head=53 dir=up total=299
+2026-11-28 13:40:26,234 | INFO    | disk       | Disk C-LOOK head=53 dir=up total=322
+2026-11-28 13:40:55,319 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:40:55,319 | INFO    | deadlock   | Safety check: safe=True sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-28 13:40:55,320 | INFO    | deadlock   | Request P1 [1, 0, 2] -> GRANTED
+2026-11-28 13:40:55,321 | INFO    | memory     | Allocation first-fit: 3/4 placed, free=959
+2026-11-28 13:40:55,322 | INFO    | memory     | Allocation best-fit: 4/4 placed, free=533
+2026-11-28 13:40:55,322 | INFO    | memory     | Allocation worst-fit: 3/4 placed, free=959
+2026-11-28 13:40:55,323 | INFO    | deadlock   | Deadlock detection: deadlocked=['P1', 'P2', 'P3', 'P4']

@@ -1,0 +1,202 @@
+{
+  "scheduling": {
+    "quantum": 3,
+    "rows": {
+      "FCFS": {
+        "avg_waiting": 16.5,
+        "avg_turnaround": 22.0,
+        "avg_response": 16.5,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 7
+      },
+      "SJF": {
+        "avg_waiting": 12.375,
+        "avg_turnaround": 17.875,
+        "avg_response": 12.375,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 7
+      },
+      "SRTF": {
+        "avg_waiting": 11.0,
+        "avg_turnaround": 16.5,
+        "avg_response": 8.125,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 9
+      },
+      "Priority (NP)": {
+        "avg_waiting": 15.25,
+        "avg_turnaround": 20.75,
+        "avg_response": 15.25,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 7
+      },
+      "Priority (P)": {
+        "avg_waiting": 14.375,
+        "avg_turnaround": 19.875,
+        "avg_response": 11.75,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 9
+      },
+      "RR (q=3)": {
+        "avg_waiting": 21.375,
+        "avg_turnaround": 26.875,
+        "avg_response": 8.0,
+        "cpu_util": 100.0,
+        "throughput": 0.18181818181818182,
+        "context_switches": 15
+      }
+    },
+    "best_waiting": "SRTF",
+    "worst_waiting": "RR (q=3)"
+  },
+  "paging": {
+    "frames": 3,
+    "faults": {
+      "FIFO": 15,
+      "LRU": 12,
+      "OPT": 9
+    },
+    "curves": {
+      "FIFO": {
+        "1": 20,
+        "2": 15,
+        "3": 15,
+        "4": 10,
+        "5": 9,
+        "6": 6,
+        "7": 6
+      },
+      "LRU": {
+        "1": 20,
+        "2": 17,
+        "3": 12,
+        "4": 8,
+        "5": 7,
+        "6": 6,
+        "7": 6
+      },
+      "OPT": {
+        "1": 20,
+        "2": 13,
+        "3": 9,
+        "4": 8,
+        "5": 7,
+        "6": 6,
+        "7": 6
+      }
+    },
+    "belady_fifo": {
+      "1": 12,
+      "2": 12,
+      "3": 9,
+      "4": 10,
+      "5": 5,
+      "6": 5
+    },
+    "belady_anomalies": [
+      [
+        3,
+        9,
+        4,
+        10
+      ]
+    ]
+  },
+  "allocation": {
+    "first": {
+      "allocated": 3,
+      "failed": 1,
+      "free": 959,
+      "largest_hole": 300
+    },
+    "best": {
+      "allocated": 4,
+      "failed": 0,
+      "free": 533,
+      "largest_hole": 174
+    },
+    "worst": {
+      "allocated": 3,
+      "failed": 1,
+      "free": 959,
+      "largest_hole": 300
+    }
+  },
+  "deadlock": {
+    "safe": true,
+    "sequence": [
+      "P1",
+      "P3",
+      "P4",
+      "P0",
+      "P2"
+    ],
+    "requests": [
+      {
+        "pid": "P1",
+        "request": [
+          1,
+          0,
+          2
+        ],
+        "status": "GRANTED"
+      },
+      {
+        "pid": "P4",
+        "request": [
+          3,
+          3,
+          0
+        ],
+        "status": "WAIT_RESOURCES"
+      },
+      {
+        "pid": "P0",
+        "request": [
+          0,
+          2,
+          0
+        ],
+        "status": "DENIED_UNSAFE"
+      }
+    ],
+    "detection": [
+      {
+        "scenario": "Baseline (no outstanding extra demand)",
+        "deadlocked": []
+      },
+      {
+        "scenario": "P2 asks for one more unit of C",
+        "deadlocked": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    ]
+  },
+  "disk": {
+    "FCFS": 640,
+    "SSTF": 236,
+    "SCAN": 331,
+    "C-SCAN": 382,
+    "LOOK": 299,
+    "C-LOOK": 322
+  },
+  "observations": [
+    "Scheduling: SRTF gave the lowest average waiting time (11.00) and RR (q=3) the highest (21.38); FCFS sat at 16.50.",
+    "Scheduling: RR (q=3) achieved the best average response time (8.00); RR (q=3) paid for its responsiveness with the most context switches (15).",
+    "Paging: with 3 frames OPT incurred 9 faults, LRU 12 and FIFO 15 on 20 references; OPT is the lower bound no real policy can beat.",
+    "Paging: Belady's anomaly reproduced - FIFO went from 9 faults at 3 frames to 10 faults at 4 frames, while LRU and OPT never got worse as frames were added.",
+    "Allocation: best-fit placed every request; first-fit (1 failed), worst-fit (1 failed) could not place all requests, and for first-fit, worst-fit the failure was external fragmentation (enough total free memory, but no single hole big enough).",
+    "Deadlock: the initial state is safe (sequence P1 -> P3 -> P4 -> P0 -> P2); 1 of 3 test requests was granted and 2 not (one made to wait for lack of available resources; one refused because it would leave the system unsafe).",
+    "Deadlock: detection found a deadlock only in scenario 'P2 asks for one more unit of C' (processes P1, P2, P3, P4).",
+    "Disk: SSTF moved the head least (236 cylinders) and FCFS most (640). Among the sweep-based policies LOOK was best (299); unlike greedy SSTF, sweeps bound how long any request can wait."
+  ]
+}
